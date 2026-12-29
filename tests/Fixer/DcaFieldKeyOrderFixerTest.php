@@ -332,6 +332,13 @@ class DcaFieldKeyOrderFixerTest extends TestCase
         $this->assertSame($code, $this->fix($code, [], '/project/contao/config/config.php'));
         $this->assertNotSame($code, $this->fix($code, [], 'C:\\project\\contao\\dca\\tl_example.php'));
         $this->assertNotSame($code, $this->fix($code, [], '/project/src/Resources/contao/dca/tl_example.php'));
+
+        // Relative paths, as passed by "ecs check contao"
+        $this->assertNotSame($code, $this->fix($code, [], 'contao/dca/tl_example.php'));
+        $this->assertNotSame($code, $this->fix($code, [], 'contao\\dca\\tl_example.php'));
+        $this->assertNotSame($code, $this->fix($code, [], './contao/dca/tl_example.php'));
+        $this->assertSame($code, $this->fix($code, [], 'my-contao/dca/tl_example.php'));
+        $this->assertSame($code, $this->fix($code, [], 'contao/dca/sub/tl_example.php'));
     }
 
     public function testTheOrderIsConfigurable(): void

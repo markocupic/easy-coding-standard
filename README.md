@@ -107,7 +107,7 @@ The order can be configured. `*` stands for all keys that are not listed:
     // Set to false to leave the "eval" arrays untouched
     'sort_eval' => true,
     // The files to fix
-    'path_pattern' => '#/contao/dca/[^/]+\.php$#',
+    'path_pattern' => DcaFieldKeyOrderFixer::DEFAULT_PATH_PATTERN,
 ])
 ```
 

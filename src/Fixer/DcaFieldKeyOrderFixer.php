@@ -66,6 +66,11 @@ final class DcaFieldKeyOrderFixer extends AbstractFixer implements ConfigurableF
         'sql',
     ];
 
+    /**
+     * Matches absolute and relative paths (ECS passes the paths as given on the command line).
+     */
+    public const DEFAULT_PATH_PATTERN = '#(^|/)contao/dca/[^/]+\.php$#';
+
     public const DEFAULT_EVAL_ORDER = [
         self::OTHER_KEYS,
     ];
@@ -151,7 +156,7 @@ final class DcaFieldKeyOrderFixer extends AbstractFixer implements ConfigurableF
                 ->getOption(),
             (new FixerOptionBuilder('path_pattern', 'Regular expression for the files to fix (the path is matched with forward slashes).'))
                 ->setAllowedTypes(['string'])
-                ->setDefault('#/contao/dca/[^/]+\.php$#')
+                ->setDefault(self::DEFAULT_PATH_PATTERN)
                 ->getOption(),
         ]);
     }
