@@ -40,7 +40,7 @@ The package contains the following custom fixers:
 
 | Class                                                           | Description                                                              |
 |-----------------------------------------------------------------|--------------------------------------------------------------------------|
-| [`DcaFieldKeyOrderFixer`](src/Fixer/DcaFieldKeyOrderFixer.php)  | Sorts the keys of the field definitions in Contao DCA files (optional). |
+| [`DcaFieldKeyOrderFixer`](src/Fixer/DcaFieldKeyOrderFixer.php)  | Sorts the keys of the field definitions in Contao DCA files.            |
 
 The package contains the following custom sniffs:
 
@@ -54,21 +54,12 @@ The package contains the following custom sniffs:
 
 The fixer brings the keys of every field definition in `contao/dca/*.php` into the same order
 (`label`, `exclude`, `search`, …, `inputType`, …, `eval`, …, `relation`, `sql`) and sorts the keys
-of the `eval` array alphabetically. It is **not** part of the set and has to be enabled explicitly:
+of the `eval` array alphabetically. It is part of the set.
+
+To skip it in a project:
 
 ```php
-<?php
-
-declare(strict_types=1);
-
-use Markocupic\EasyCodingStandard\Fixer\DcaFieldKeyOrderFixer;
-use Markocupic\EasyCodingStandard\Set\SetList;
-use Symplify\EasyCodingStandard\Config\ECSConfig;
-
-return ECSConfig::configure()
-    ->withSets([SetList::MARKOCUPIC])
-    ->withRules([DcaFieldKeyOrderFixer::class])
-;
+->withSkip([DcaFieldKeyOrderFixer::class])
 ```
 
 Before:

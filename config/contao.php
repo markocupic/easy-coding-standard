@@ -12,6 +12,7 @@ declare(strict_types=1);
  * @link https://github.com/markocupic/easy-coding-standard
  */
 
+use Markocupic\EasyCodingStandard\Fixer\DcaFieldKeyOrderFixer;
 use Markocupic\EasyCodingStandard\Sniffs\NoDumpSniff;
 use Markocupic\EasyCodingStandard\Sniffs\NoMailSniff;
 use Markocupic\EasyCodingStandard\Sniffs\NoExitOrDieSniff;
@@ -20,6 +21,7 @@ use Symplify\EasyCodingStandard\Config\ECSConfig;
 
 return ECSConfig::configure()
     ->withRules([
+        DcaFieldKeyOrderFixer::class,
         NoDumpSniff::class,
         NoMailSniff::class,
         NoExitOrDieSniff::class,
