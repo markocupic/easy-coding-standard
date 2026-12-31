@@ -12,17 +12,26 @@ declare(strict_types=1);
  * @link https://github.com/markocupic/easy-coding-standard
  */
 
+use Markocupic\EasyCodingStandard\Fixer\DcaDoubleArrowAlignmentFixer;
 use Markocupic\EasyCodingStandard\Fixer\DcaFieldKeyOrderFixer;
 use Markocupic\EasyCodingStandard\Sniffs\NoDumpSniff;
 use Markocupic\EasyCodingStandard\Sniffs\NoMailSniff;
 use Markocupic\EasyCodingStandard\Sniffs\NoExitOrDieSniff;
-
+use PhpCsFixer\Fixer\Operator\BinaryOperatorSpacesFixer;
+use SlevomatCodingStandard\Sniffs\Whitespaces\DuplicateSpacesSniff;
 use Symplify\EasyCodingStandard\Config\ECSConfig;
 
 return ECSConfig::configure()
     ->withRules([
+        DcaDoubleArrowAlignmentFixer::class,
         DcaFieldKeyOrderFixer::class,
         NoDumpSniff::class,
         NoMailSniff::class,
         NoExitOrDieSniff::class,
+    ])
+    // The double arrows of the DCA files are aligned by the DcaDoubleArrowAlignmentFixer:
+    // skip the rules that would remove the alignment again.
+    ->withSkip([
+        BinaryOperatorSpacesFixer::class => [DcaDoubleArrowAlignmentFixer::SKIP_PATTERN],
+        DuplicateSpacesSniff::class => [DcaDoubleArrowAlignmentFixer::SKIP_PATTERN],
     ]);

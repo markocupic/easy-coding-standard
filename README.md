@@ -41,6 +41,7 @@ The package contains the following custom fixers:
 | Class                                                           | Description                                                              |
 |-----------------------------------------------------------------|--------------------------------------------------------------------------|
 | [`DcaFieldKeyOrderFixer`](src/Fixer/DcaFieldKeyOrderFixer.php)  | Sorts the keys of the field definitions in Contao DCA files.            |
+| [`DcaDoubleArrowAlignmentFixer`](src/Fixer/DcaDoubleArrowAlignmentFixer.php) | Aligns the double arrows of the arrays in Contao DCA files. |
 
 The package contains the following custom sniffs:
 
@@ -49,6 +50,22 @@ The package contains the following custom sniffs:
 | [`NoDumpSniff`](src/Sniffs/NoDumpSniff.php)      | Prevents using dump() statements.          |
 | [`NoExitOrDieSniff`](src/Sniffs/NoExitOrDieSniff.php) | Prevents using exit() or die() statements. |
 | [`NoMailSniff`](src/Sniffs/NoMailSniff.php)      | Prevents using mail() statements.          |
+
+## DcaDoubleArrowAlignmentFixer
+
+The fixer aligns the double arrows (`=>`) of the arrays in `contao/dca/*.php`, as it is common in Contao.
+All other files (`src`, `contao/config`, `contao/languages`, …) keep a single space. It is part of the set.
+
+For the DCA files the set skips the `BinaryOperatorSpacesFixer` and the `DuplicateSpacesSniff`, because both would
+remove the alignment again. No separate ECS configuration is needed for the `contao/dca` folder.
+
+To skip it in a project (the DCA files then keep the spaces they have):
+
+```php
+->withSkip([
+    \Markocupic\EasyCodingStandard\Fixer\DcaDoubleArrowAlignmentFixer::class,
+])
+```
 
 ## DcaFieldKeyOrderFixer
 
